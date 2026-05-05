@@ -11,35 +11,9 @@ services:
       - ./src:/var/www/html
     ports:
       - "8080:80"
-    depends_on:
-      db:
-        condition: service_healthy
     environment:
-      DB_HOST: db
+      DB_HOST: 192.168.56.101
       DB_NAME: siporder_db
       DB_USER: siporder_user
       DB_PASSWORD: userpassword
     restart: unless-stopped
-
-  db:
-    image: mysql:8.0
-    container_name: siporder_db
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: siporder_db
-      MYSQL_USER: siporder_user
-      MYSQL_PASSWORD: userpassword
-    ports:
-      - "3306:3306"
-    volumes:
-      - siporder_db_data:/var/lib/mysql
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-volumes:
-  siporder_db_data:
